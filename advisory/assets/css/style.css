@@ -1,5 +1,5 @@
 /* ============================================================
-   ABRIA ADVISORY — Main Stylesheet
+   ABRIA ADVISORY | Main Stylesheet
    Palette: Slate Blue + Copper/Bronze (modern boutique)
    ============================================================ */
 
@@ -998,7 +998,7 @@ footer {
   line-height: 1.65;
 }
 .service-content ul li::before {
-  content: '—';
+  content: '•';
   color: var(--copper);
   flex-shrink: 0;
   font-weight: 300;

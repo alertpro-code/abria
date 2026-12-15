@@ -1,5 +1,5 @@
 /* ============================================================
-   ABRIA ADVISORY — Main Stylesheet
+   ABRIA ADVISORY | Main Stylesheet
    Palette: Slate Blue + Copper/Bronze (modern boutique)
    ============================================================ */
 
@@ -1040,7 +1040,7 @@ footer {
   line-height: 1.65;
 }
 .service-content ul li::before {
-  content: '—';
+  content: '•';
   color: var(--copper);
   flex-shrink: 0;
   font-weight: 400;
@@ -1131,17 +1131,17 @@ footer {
 }
 
 /* ============================================================
-   MOBILE STYLES — max-width: 768px
+   MOBILE STYLES | max-width: 768px
    These rules ONLY apply on mobile and do not affect desktop
    ============================================================ */
 @media (max-width: 768px) {
 
-  /* NAV — cleaner mobile menu */
+  /* NAV | cleaner mobile menu */
   .nav-inner { padding: 0 20px; height: 72px; }
   .nav-logo .wordmark { font-size: 18px; }
   .nav-logo .tagline-small { display: none; }
 
-  /* HERO — tighter, more focused */
+  /* HERO | tighter, more focused */
   .hero-content {
     padding: 100px 24px 60px !important;
   }
@@ -1165,40 +1165,40 @@ footer {
   }
   .hero-eyebrow { margin-bottom: 20px; }
 
-  /* SECTIONS — reduce padding on mobile */
+  /* SECTIONS | reduce padding on mobile */
   :root { --section-pad: 56px; }
   .why-strip, .services-section, .dark-band,
   .stats-strip, .insights-section, .cta-band { padding: 56px 0; }
 
-  /* WHY GRID — single column */
+  /* WHY GRID | single column */
   .why-grid {
     grid-template-columns: 1fr;
     gap: 28px;
     margin-top: 36px;
   }
 
-  /* SECTION TITLES — smaller on mobile */
+  /* SECTION TITLES | smaller on mobile */
   h2.section-title, h2.section-title-light {
     font-size: 36px !important;
   }
   p.section-intro { font-size: 15px; }
 
-  /* SERVICES GRID — single column */
+  /* SERVICES GRID | single column */
   .services-grid { grid-template-columns: 1fr; gap: 2px; }
   .service-card { padding: 32px 24px; }
 
-  /* WHO WE SERVE — single column */
+  /* WHO WE SERVE | single column */
   .dark-band > .container > div[style*="grid"] {
     display: flex !important;
     flex-direction: column !important;
     gap: 24px !important;
   }
 
-  /* STATS — 2 columns */
+  /* STATS | 2 columns */
   .stats-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
   .stat-number { font-size: 44px; }
 
-  /* INSIGHTS — single column */
+  /* INSIGHTS | single column */
   .insights-grid { grid-template-columns: 1fr; gap: 24px; }
 
   /* CTA BAND */
@@ -1206,7 +1206,7 @@ footer {
   .cta-band p { font-size: 14px; }
   .btn-white { width: 100%; }
 
-  /* FOOTER — single column, tidier */
+  /* FOOTER | single column, tidier */
   .footer-grid {
     grid-template-columns: 1fr !important;
     gap: 32px;
@@ -1218,7 +1218,7 @@ footer {
     gap: 8px;
   }
 
-  /* PAGE HEROES — inner pages */
+  /* PAGE HEROES | inner pages */
   .page-hero { padding: 100px 0 48px; }
   .page-hero h1 { font-size: 38px !important; }
   .page-hero p { font-size: 15px; }
@@ -1239,7 +1239,7 @@ footer {
   .contact-info { overflow: hidden; }
   .contact-form { overflow: hidden; }
 
-  /* SERVICES PAGE — hide sidebar on mobile, show inline */
+  /* SERVICES PAGE | hide sidebar on mobile, show inline */
   .service-detail-grid { grid-template-columns: 1fr !important; }
   .service-nav { display: none; }
   .service-content h2 { font-size: 28px !important; }
@@ -1275,7 +1275,7 @@ footer {
   .nav-logo-img { height: 50px; }
 }
 
-/* ── MOBILE FIXES — eyebrow, breadcrumb, section labels ── */
+/* ── MOBILE FIXES | eyebrow, breadcrumb, section labels ── */
 @media (max-width: 768px) {
 
   /* Eyebrow label in hero */
@@ -1340,7 +1340,7 @@ footer {
   }
 }
 /* ============================================================
-   MOBILE OPTIMIZATION — Full Pass
+   MOBILE OPTIMIZATION | Full Pass
    All fixes below only affect screens 768px and under
    ============================================================ */
 
@@ -1370,16 +1370,16 @@ footer {
 
 @media (max-width: 768px) {
 
-  /* PRACTICE ROW — stack on mobile */
+  /* PRACTICE ROW | stack on mobile */
   .practice-row {
     grid-template-columns: 1fr;
     gap: 28px;
   }
 
-  /* NAV — close menu when tapping outside */
+  /* NAV | close menu when tapping outside */
   .nav-logo-img { height: 44px; }
 
-  /* HERO — heavier overlay on mobile for text legibility */
+  /* HERO | heavier overlay on mobile for text legibility */
   .hero-image-overlay {
     background: linear-gradient(to right,
       rgba(28,43,58,0.98) 0%,
@@ -1388,7 +1388,7 @@ footer {
       rgba(28,43,58,0.4) 100%) !important;
   }
 
-  /* SERVICES PAGE — practice section mobile: description first, buttons after */
+  /* SERVICES PAGE | practice section mobile: description first, buttons after */
   .practice-row {
     display: flex;
     flex-direction: column;
@@ -1405,12 +1405,12 @@ footer {
     margin-top: 12px;
   }
 
-  /* ABOUT PAGE — approach grid single column */
+  /* ABOUT PAGE | approach grid single column */
   .about-approach-grid {
     grid-template-columns: 1fr !important;
   }
 
-  /* PRICING PAGE — fee rows stack on mobile */
+  /* PRICING PAGE | fee rows stack on mobile */
   .fee-row {
     grid-template-columns: 1fr !important;
     gap: 16px !important;
@@ -1420,12 +1420,12 @@ footer {
     border-bottom: 1px solid var(--border);
   }
 
-  /* CONTACT PAGE — process steps single column */
+  /* CONTACT PAGE | process steps single column */
   .contact-steps {
     grid-template-columns: 1fr 1fr !important;
   }
 
-  /* INSIGHTS PAGE — filter bar scrollable but visible */
+  /* INSIGHTS PAGE | filter bar scrollable but visible */
   #filterBar {
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
@@ -1434,13 +1434,13 @@ footer {
   }
   #filterBar::-webkit-scrollbar { display: none; }
 
-  /* ARTICLE PAGES — bullet lists single column */
+  /* ARTICLE PAGES | bullet lists single column */
   .service-content ul,
   article ul {
     grid-template-columns: 1fr !important;
   }
 
-  /* ALL PAGES — tap target minimum size */
+  /* ALL PAGES | tap target minimum size */
   .btn-primary, .btn-outline, .btn-primary-dark,
   .btn-white, .btn-practice, .nav-cta {
     min-height: 44px;
@@ -1449,7 +1449,7 @@ footer {
     justify-content: center;
   }
 
-  /* BREADCRUMBS — prevent overflow */
+  /* BREADCRUMBS | prevent overflow */
   .breadcrumb {
     flex-wrap: wrap;
     gap: 4px;
@@ -1460,7 +1460,7 @@ footer {
     font-size: 32px !important;
   }
 
-  /* STATS — replace CA with text that works */
+  /* STATS | replace CA with text that works */
   .stat-number {
     font-size: 40px !important;
   }
@@ -1470,7 +1470,7 @@ footer {
     height: 32px;
   }
 
-  /* SERVICES PAGE — two-column bullet lists in practice rows */
+  /* SERVICES PAGE | two-column bullet lists in practice rows */
   /* Fix navy callout boxes with grid layout */
   div[style*="grid-template-columns:1fr auto"],
   div[style*="grid-template-columns: 1fr auto"] {
@@ -1499,12 +1499,12 @@ footer {
     flex-direction: column !important;
   }
 
-  /* ABOUT PAGE — values grid single column on small phones */
+  /* ABOUT PAGE | values grid single column on small phones */
   .about-values-grid {
     grid-template-columns: 1fr !important;
   }
 
-  /* WORKING WITH US — fee description rows */
+  /* WORKING WITH US | fee description rows */
   div[style*="grid-template-columns:280px 1fr"],
   div[style*="grid-template-columns: 280px 1fr"] {
     display: block !important;
@@ -1516,13 +1516,13 @@ footer {
     border-bottom: 1px solid var(--border);
   }
 
-  /* SPECIALTY PAGE — cards full width */
+  /* SPECIALTY PAGE | cards full width */
   div[style*="grid-template-columns:1fr 1fr"] {
     display: flex !important;
     flex-direction: column !important;
   }
 
-  /* PAGE HERO — tighter on very small screens */
+  /* PAGE HERO | tighter on very small screens */
   .page-hero {
     padding: 88px 0 40px;
   }
@@ -1535,7 +1535,7 @@ footer {
     box-sizing: border-box !important;
   }
 
-  /* DARK BAND — approach steps single column */
+  /* DARK BAND | approach steps single column */
   div[style*="border:1px solid rgba(255,255,255,0.08)"] {
     display: flex !important;
     flex-direction: column !important;
@@ -1546,10 +1546,10 @@ footer {
   }
 }
 
-/* Close nav on outside click — handled via JS below */
+/* Close nav on outside click | handled via JS below */
 
 /* ============================================================
-   SEO LANDING PAGES — Additional styles
+   SEO LANDING PAGES | Additional styles
    ============================================================ */
 
 .human-section,

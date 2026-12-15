@@ -1,5 +1,5 @@
 /* ============================================================
-   ABRIA ADVISORY — shared.js
+   ABRIA ADVISORY | shared.js
    Injects nav + footer on every page, handles interactivity.
    To add/remove pages: edit the PAGES array below.
    ============================================================ */
@@ -180,9 +180,9 @@ function initContactForm() {
       headers: { Accept: 'application/json' }
     }).then(r => {
       if (r.ok) { showFormSuccess(form); }
-      else { btn.textContent = 'Error — please try again'; btn.disabled = false; }
+      else { btn.textContent = 'Please try again'; btn.disabled = false; }
     }).catch(() => {
-      btn.textContent = 'Error — please try again'; btn.disabled = false;
+      btn.textContent = 'Please try again'; btn.disabled = false;
     });
   });
 }
