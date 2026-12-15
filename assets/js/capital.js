@@ -91,6 +91,20 @@
     submit.textContent='Test application';
     feedback.textContent='Preview only. Use sample details. Nothing will be sent.';
   }
+  const label=submit.textContent;
+  function showFailure(message) {
+    const phone=document.createElement('a');
+    phone.href='tel:+16472540231';
+    phone.textContent='(647) 254-0231';
+    const email=document.createElement('a');
+    email.href='mailto:info@abria.ca';
+    email.textContent='info@abria.ca';
+    feedback.replaceChildren(message+' You can also call ',phone,' or email ',email,'.');
+    feedback.style.backgroundColor='#fff3e8';
+    submit.disabled=false;
+    submit.textContent=label;
+    feedback.focus();
+  }
   form.addEventListener('submit',async e=>{
     e.preventDefault();
     if(!live) {
@@ -98,20 +112,35 @@
       feedback.focus();return;
     }
     if(submit.disabled)return;
-    const label=submit.textContent;
     submit.disabled=true;
     submit.textContent='Sending…';
     feedback.textContent='';
+    feedback.style.removeProperty('background-color');
+    const controller=new AbortController();
+    const timer=setTimeout(()=>controller.abort(),20000);
     try {
-      const response=await fetch(form.action,{method:'POST',headers:{Accept:'application/json'},body:new FormData(form)});
-      if(!response.ok)throw Error();
-      form.reset();form.hidden=true;
-      feedback.textContent='Application received. We’ll follow up within one business day.';
-      window.dataLayer?.push({event:'generate_lead',form_name:'funding'});
+      const response=await fetch(form.action,{
+        method:'POST',headers:{Accept:'application/json'},body:new FormData(form),
+        signal:controller.signal
+      });
+      const result=await response.json().catch(()=>null);
+      if(!response.ok || !result || result.ok!==true || result.errors?.length) {
+        const emailIssue=result?.errors?.some?.(error=>error.field==='email');
+        if(emailIssue)showFailure('Please check your email address and try again.');
+        else if(response.status===404 || response.status===410)showFailure('This application form is temporarily unavailable. Your entries are still here.');
+        else if(response.status===429)showFailure('We can’t accept more applications online right now. Please try again later.');
+        else showFailure('We couldn’t confirm delivery. Your entries are still here.');
+        return;
+      }
     } catch {
-      feedback.textContent='We couldn’t confirm delivery. Please try again or call (647) 254-0231.';
-      submit.disabled=false;submit.textContent=label;
+      showFailure('We couldn’t confirm delivery. Check your connection. Your entries are still here.');
+      return;
+    } finally {
+      clearTimeout(timer);
     }
+    form.reset();form.hidden=true;
+    feedback.textContent='Application received. We’ll follow up within one business day.';
     feedback.focus();
+    window.dataLayer?.push({event:'generate_lead',form_name:'funding'});
   });
 })();
