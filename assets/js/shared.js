@@ -1,5 +1,5 @@
 /* ============================================================
-   ABRIA CAPITAL & ADVISORY — Shared Site JavaScript
+   ABRIA CAPITAL & ADVISORY | Shared Site JavaScript
    Handles: nav injection, footer injection, mobile menu,
             Formspree contact form, FAQ accordion
    Same architecture as abria.ca / alertpro.ca
@@ -28,7 +28,7 @@ const PAGES = [
 
 /* ---- INJECT UTILITY BAR ---- */
 function injectUtilityBar() {
-  // Utility bar removed — clean header only
+  // Utility bar removed | clean header only
   const bar = document.getElementById('utility-bar');
   if (bar) bar.style.display = 'none';
 }

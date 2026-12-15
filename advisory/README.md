@@ -1,7 +1,7 @@
-# Abria Advisory — Website
+# Abria Advisory | Website
 
 Multi-page static site built for **GitHub Pages** hosting.
-Design modelled on purvesredmond.com — slate blue + copper/bronze palette.
+Design modelled on purvesredmond.com | slate blue + copper/bronze palette.
 
 ---
 
@@ -9,12 +9,12 @@ Design modelled on purvesredmond.com — slate blue + copper/bronze palette.
 
 ### First-time setup
 
-1. **Create a GitHub repository** — e.g. `abria-advisory-website` (can be private)
+1. **Create a GitHub repository** | e.g. `abria-advisory-website` (can be private)
 2. **Upload all files** (maintain the folder structure exactly as-is)
 3. In the repo, go to **Settings → Pages**
 4. Under *Source*, select **Deploy from a branch**
 5. Choose `main` branch, folder `/` (root)
-6. Click **Save** — your site will be live at `https://yourusername.github.io/abria-advisory-website/`
+6. Click **Save** | your site will be live at `https://yourusername.github.io/abria-advisory-website/`
 
 ### Custom domain (e.g. abriaadvisory.com)
 
@@ -68,7 +68,7 @@ abria/
    ```
    - `cta: true` renders the link as a highlighted button in the nav
 
-2. **Create the HTML file** — use this template:
+2. **Create the HTML file** | use this template:
    ```html
    <!DOCTYPE html>
    <html lang="en">
@@ -88,7 +88,7 @@ abria/
    </html>
    ```
 
-3. Commit and push — the nav updates on **every page automatically**.
+3. Commit and push | the nav updates on **every page automatically**.
 
 ---
 
@@ -137,7 +137,7 @@ All colours are CSS variables at the top of `assets/css/style.css`:
    ```
 
 ### Update SEO metadata
-Each page has its own `<title>` and `<meta name="description">` — update these directly in each `.html` file.
+Each page has its own `<title>` and `<meta name="description">` | update these directly in each `.html` file.
 Also update the `<link rel="canonical" href="...">` tags with your actual domain once live.
 
 ### Add your logo
@@ -161,4 +161,4 @@ If using an SVG or PNG logo, add it to `assets/img/` and reference it:
 
 ---
 
-*Built for Abria Advisory — GitHub Pages compatible static site*
+*Built for Abria Advisory | GitHub Pages compatible static site*

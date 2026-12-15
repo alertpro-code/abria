@@ -1,7 +1,7 @@
 /* ============================================================
-   ABRIA CAPITAL & ADVISORY — Main Stylesheet
+   ABRIA CAPITAL & ADVISORY | Main Stylesheet
    Colors derived from logo: navy #0f1c3f, blue #3a7bd5
-   GitHub Pages static site — no build tools required
+   GitHub Pages static site | no build tools required
    ============================================================ */
 
 :root {
@@ -108,7 +108,7 @@ p:last-child { margin-bottom: 0; }
   color: #fff;
 }
 
-/* ---- HEADER BAR — logo left, Apply Today right ---- */
+/* ---- HEADER BAR | logo left, Apply Today right ---- */
 #site-header {
   background: var(--white);
   border-bottom: 1px solid var(--border);
@@ -125,7 +125,7 @@ p:last-child { margin-bottom: 0; }
   display: block;
 }
 
-/* ---- NAV BAR — dark strip below header, links centred ---- */
+/* ---- NAV BAR | dark strip below header, links centred ---- */
 #site-nav {
   background: var(--navy);
   position: sticky;
@@ -981,7 +981,7 @@ textarea { resize: vertical; min-height: 100px; }
 }
 
 
-  /* Contact page — form first on mobile */
+  /* Contact page | form first on mobile */
   .contact-form-col { order: -1; }
   .contact-info-col { order: 1; }
 
