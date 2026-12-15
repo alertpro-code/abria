@@ -45,11 +45,14 @@ summary::-webkit-details-marker{display:none}
 .drop a{display:block;padding:.68rem 0;line-height:1.32}
 .drop a+a{border-top:1px solid #e9ebeb}
 .toggle,.mob{display:none}
-.mast .apply,.btn-primary,.btn-submit,.btn-secondary,.btn-outline{display:inline-block;font-weight:550;font-size:1.0625rem;color:white;background:var(--rust);text-decoration:none;padding:.76em 1.32em;line-height:1.3;text-align:center;border-radius:6px;transition:background .18s}
-.mast .apply,.btn-secondary{background:#252728}
-.mast .apply{grid-area:2/3/3/4;padding:.65em 1.22em;font-size:clamp(1rem,1.4vw,1.21rem)}
+.btn-primary,.btn-submit,.btn-secondary,.btn-outline{display:inline-block;font-weight:550;font-size:1.0625rem;color:white;background:var(--rust);text-decoration:none;padding:.76em 1.32em;line-height:1.3;text-align:center;border-radius:6px;transition:background .18s}
+.btn-secondary{background:#252728}
+.mast .apply{grid-area:2/3/3/4;position:relative;display:inline-block;flex:none;white-space:nowrap;padding:.5em 1.1em;border:1px solid var(--ink);border-radius:5px;background:white;color:var(--ink);font-size:1rem;font-weight:500;line-height:1.3;transition:background-color .18s,color .18s}
+.mast .apply:is(:hover,:focus-visible){background:var(--ink);color:white}
+/* Keep a generous tap target without enlarging the outline. */
+.mast .apply::after{content:"";position:absolute;inset:-5px 0}
 .btn-outline{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px #637071}
-.mast .apply:hover,.btn-secondary:hover,.btn-outline:hover{background:#075d59;color:white}
+.btn-secondary:hover,.btn-outline:hover{background:#075d59;color:white}
 .btn-primary:hover,.btn-submit:hover{background:#903900;color:white}
 dialog{width:min(94vw,640px);border:none;padding:1.75rem;color:var(--ink);max-height:80dvh}
 dialog::backdrop{background:#15232888}
@@ -219,7 +222,7 @@ footer a{display:block;margin:.5em 0;text-decoration:none;line-height:1.5}
 @media(max-width:760px){
  body{font-size:1rem}
  .top{gap:10px;padding:.68rem 0}
- .mast .apply{font-size:.92rem;padding:.75em 1em}
+ .mast .apply{font-size:.92rem;padding:.5em .85em}
  .logo{width:min(44vw,185px)}
  .hero{display:flex;flex-direction:column;align-items:stretch}
  .hero-copy{width:90%;max-width:none;padding:2rem 0 1.1rem;margin:auto}
@@ -254,12 +257,11 @@ footer a{display:block;margin:.5em 0;text-decoration:none;line-height:1.5}
  .inside .btn-outline,.inside .btn-primary{margin-bottom:.6em}
 }
 @media(max-width:365px){
- .top{gap:.4rem}.mast .apply{font-size:.86rem;padding:.7em}
+ .top{gap:.4rem}.mast .apply{font-size:.875rem;padding:.5em .65em}
  .actions{gap:.7rem}.actions a{font-size:.89rem}
  .hero h1{font-size:9.1vw}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-.mast .apply{white-space:nowrap;flex:none}
 .toggle{flex:none}
 .diff-box:has(> :only-child){grid-template-columns:1fr}
 .inside .steps-grid{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:2.5rem}
@@ -274,11 +276,9 @@ footer a{display:block;margin:.5em 0;text-decoration:none;line-height:1.5}
  .actions a{font-size:clamp(.88rem,4vw,1.04rem)}
  .hero h1{font-weight:415;letter-spacing:-.034em}
  .form-row-2>div{min-width:0}
- .mast .apply{padding-inline:.82em}
  .hero-copy{padding-top:1.7rem}
 }
 @media(max-width:365px){
- .mast .apply{padding:.7em .6em}
  .actions a{font-size:.875rem}.actions .btn-primary{padding-inline:.8em}
 }
 .article-layout>*{min-width:0}
