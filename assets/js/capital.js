@@ -85,6 +85,34 @@
   }
   const form=$('#contactForm');
   if (!form) return;
+  // Only accept known landing pages. Keep the applicant's own product choice separate.
+  const interests = {
+    "merchant-cash-advance-canada": "Merchant cash advances in Canada",
+    "unsecured-business-loans-canada": "Unsecured business loans in Canada",
+    "fast-business-funding-canada": "Fast business funding in Canada",
+    "business-line-of-credit-canada": "Business lines of credit in Canada",
+    "revenue-based-financing-canada": "Revenue-based financing in Canada",
+    "alternative-business-financing-canada": "Alternative business financing in Canada",
+    "restaurant-financing-canada": "Restaurant financing in Canada",
+    "retail-business-loans-canada": "Retail business loans in Canada",
+    "ecommerce-business-funding-canada": "E-commerce business funding in Canada",
+    "short-term-business-loans-canada": "Short-term business loans in Canada",
+    "automotive-repair-shop-financing-canada": "Auto repair shop financing in Canada",
+    "inventory-financing-canada": "Inventory financing in Canada",
+    "business-loans-toronto-gta": "Business loans in Toronto and the GTA",
+    "business-loans-alberta": "Small business loans in Alberta",
+    "business-loans-british-columbia": "Small business loans in British Columbia"
+  };
+  const interest = new URLSearchParams(location.search).get('interest');
+  if (Object.prototype.hasOwnProperty.call(interests, interest)) {
+    const origin = document.createElement('input');
+    origin.type = 'hidden';
+    origin.name = 'fundingPage';
+    origin.value = interests[interest];
+    form.append(origin);
+    const apply = document.querySelector('.apply');
+    if (apply) apply.href = '#application';
+  }
   const submit=form.querySelector('button[type=submit]');
   const feedback=$('.feedback');
   if (!live) {
