@@ -83,9 +83,6 @@
     gtag('js',new Date());
     gtag('config','G-NDHGCVL161');
   }
-  const form=$('#contactForm');
-  if (!form) return;
-  // Only accept known landing pages. Keep the applicant's own product choice separate.
   const interests = {
     "merchant-cash-advance-canada": "Merchant cash advances in Canada",
     "unsecured-business-loans-canada": "Unsecured business loans in Canada",
@@ -103,40 +100,70 @@
     "business-loans-alberta": "Small business loans in Alberta",
     "business-loans-british-columbia": "Small business loans in British Columbia"
   };
-  const interest = new URLSearchParams(location.search).get('interest');
-  if (Object.prototype.hasOwnProperty.call(interests, interest)) {
-    const origin = document.createElement('input');
-    origin.type = 'hidden';
-    origin.name = 'fundingPage';
-    origin.value = interests[interest];
-    form.append(origin);
-    const apply = document.querySelector('.apply');
-    if (apply) apply.href = '#application';
+
+  // Carry only short campaign codes and known landing-page IDs. Never add answers to a URL.
+  const params=new URLSearchParams(location.search);
+  const tags=['utm_source','utm_medium','utm_campaign','ref','partner'];
+  const codes=tags.filter(key=>/^[a-z0-9][a-z0-9._-]{0,63}$/i.test(params.get(key)||''));
+  const interest=params.get('interest');
+  const known=id=>Object.prototype.hasOwnProperty.call(interests,id);
+  const here=location.pathname.split('/').pop().replace(/\.html$/, '');
+  const context=known(here)?here:known(interest)?interest:null;
+  for(const link of document.querySelectorAll('a[href]')){
+    const url=new URL(link.href);
+    if(url.origin!==location.origin||!['/funding-options/','/contact.html'].includes(url.pathname))continue;
+    for(const key of codes)url.searchParams.set(key,params.get(key));
+    if(context)url.searchParams.set('interest',context);
+    link.href=url.href;
   }
-  const submit=form.querySelector('button[type=submit]');
-  const feedback=$('.feedback');
-  if (!live) {
-    submit.textContent='Test application';
-    feedback.textContent='Preview only. Use sample details. Nothing will be sent.';
+  const dock=$('.options-dock');
+  if(dock&&'IntersectionObserver' in window){
+    const seen=new Set();
+    const io=new IntersectionObserver(entries=>{
+      for(const entry of entries) {
+        if(entry.isIntersecting)seen.add(entry.target);
+        else seen.delete(entry.target);
+      }
+      dock.classList.toggle('at-form',seen.size>0);
+    });
+    document.querySelectorAll('#application,main a[href*="funding-options/"],footer').forEach(x=>io.observe(x));
   }
-  // Let Formspree display any required verification and confirm receipt itself.
-  const label=submit.textContent;
-  form.addEventListener('submit',event=>{
-    if(!live) {
-      event.preventDefault();
-      feedback.textContent='Preview complete. Your entries passed validation. No application was sent.';
-      feedback.focus();
-      return;
+  function hiddenField(form,name,value) {
+    const field=document.createElement('input');
+    field.type='hidden';field.name=name;field.value=value;form.append(field);
+  }
+  let previous='';
+  if(document.referrer){
+    const url=new URL(document.referrer);
+    if(url.origin===location.origin) previous=url.pathname;
+  }
+  for(const form of document.querySelectorAll('form[action^="https://formspree.io/"]')){
+    if(context)hiddenField(form,'fundingPage',interests[context]);
+    hiddenField(form,'submissionPage',location.pathname);
+    if(previous)hiddenField(form,'previousPage',previous);
+    for(const key of codes)hiddenField(form,key,params.get(key));
+    if(!form.elements.requestType)hiddenField(form,'requestType','Direct funding application');
+    const submit=form.querySelector('button[type=submit]');
+    const feedback=form.querySelector('.feedback')||form.parentElement.querySelector('.feedback');
+    if (!live) {
+      submit.textContent='Test submission';
+      feedback.textContent='Preview only. No information will be sent.';
     }
-    if(submit.disabled) {
-      event.preventDefault();
-      return;
-    }
-    submit.disabled=true;
-    submit.textContent='Sending…';
-  });
-  window.addEventListener('pageshow',()=>{
-    submit.disabled=false;
-    submit.textContent=label;
-  });
+    const label=submit.textContent;
+    form.addEventListener('submit',event=>{
+      if(!live) {
+        event.preventDefault();
+        feedback.textContent='Preview complete. No information was sent.';
+        feedback.focus();
+        return;
+      }
+      if(submit.disabled){event.preventDefault();return;}
+      submit.disabled=true;
+      submit.textContent='Sending…';
+    });
+    window.addEventListener('pageshow',()=>{
+      submit.disabled=false;
+      submit.textContent=label;
+    });
+  }
 })();

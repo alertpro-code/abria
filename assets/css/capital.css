@@ -286,3 +286,24 @@ footer a{display:block;margin:.5em 0;text-decoration:none;line-height:1.5}
 @media(max-width:540px){
  .tablewrap td,.tablewrap th{font-size:.93rem;padding:.7rem .48rem;min-width:0;overflow-wrap:anywhere}
 }
+
+/* Instant funding options and the two contact paths */
+.instant-hint{color:#415657;font-size:.94rem;line-height:1.5;margin-top:1rem;max-width:30em}
+.instant-hint::before{content:'✓ ';color:var(--teal);font-weight:700}
+.hero .actions{flex-wrap:wrap}
+.hero .eyebrow{margin-bottom:.8rem}
+.contact-paths #application:not(:target),.contact-paths:has(#application:target) #inquiry{display:none}
+.contact-paths .form-row-2{margin-bottom:0}
+.contact-paths #application .form-row-2{margin-bottom:1rem}
+.options-dock{display:none}
+@media(max-width:760px){
+ body:has(.options-dock){padding-bottom:calc(60px + env(safe-area-inset-bottom))}
+ .options-dock{position:fixed;display:block;bottom:0;left:0;right:0;background:var(--rust);color:white;font-weight:590;text-align:center;text-decoration:none;z-index:4;padding:14px 8px calc(14px + env(safe-area-inset-bottom))}
+ .options-dock:hover{color:white}
+ body:has(.toggle[aria-expanded=true],#application:target,input:focus,select:focus,textarea:focus) .options-dock,.options-dock.at-form{display:none}
+ .contact-paths #inquiry .form-row-2{gap:0}
+}
+@media(min-width:761px){
+ .hero img{mask-image:linear-gradient(90deg,transparent 2%,#0001 10%,#000b 20%,black 32%)}
+ .hero-copy h1{max-width:12.3em}
+}

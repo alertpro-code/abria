@@ -1,0 +1,71 @@
+.funding-flow{--t:var(--teal);--r:var(--rust)}
+.funding-flow .row,.funding-flow .between{display:flex;align-items:center;gap:24px}
+.funding-flow .between{justify-content:space-between}
+.funding-flow .cta{padding:12px 23px;border-radius:5px}
+.funding-flow .cta{background:var(--r);color:white;font-weight:590;min-height:52px}
+.funding-flow .cta:hover{color:white;background:#913c03}
+#options-panel small,.funding-flow .hint{font-size:14px;line-height:1.5;color:#50605f}
+.funding-flow .hint{margin:16px 0 0;display:flex;gap:8px;align-items:center}
+.funding-flow .hint:before{content:'✓';color:var(--t);font-weight:bold}
+#options-panel svg{width:33px;height:33px;stroke:var(--t);stroke-width:1.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.funding-flow .panel{width:min(90%,700px);margin:clamp(32px,4vw,68px) auto 68px}
+.funding-flow .panel h1{margin:20px 0 15px}
+.funding-flow .panel p{margin:10px 0}
+.funding-flow .panel .row{margin-top:32px}
+.funding-flow .between{font-size:15px;color:var(--t);font-weight:560}
+.funding-flow .progress{height:5px;background:#e2ebe9;margin:14px 0 32px}
+.funding-flow .progress i{display:block;height:100%;background:var(--t)}
+.funding-flow .amount{display:flex;align-items:center;gap:4px;color:var(--t);font-size:clamp(40px,4vw,56px);font-weight:540;letter-spacing:-.035em}
+.funding-flow .amount input{border:0;background:none;max-width:83%;font:inherit;letter-spacing:inherit;font-variant-numeric:tabular-nums;padding:0}
+#options-panel input[type=range]{width:100%;margin:10px 0;accent-color:var(--t);cursor:pointer;height:23px}
+.funding-flow .scale{font-size:14px;color:#50605f}
+.funding-flow .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.funding-flow .tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
+.funding-flow .tile{position:relative;display:flex;gap:9px;flex-direction:column;align-items:center;justify-content:center;border:1px solid #b9c7c5;border-radius:6px;padding:18px 6px;cursor:pointer;text-align:center;line-height:1.3;font-weight:530;font-size:16px}
+.funding-flow .tile input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.funding-flow .tile:has(:checked),.funding-flow .tile:hover{color:var(--t);background:#f1f9f7;box-shadow:inset 0 0 0 1px var(--t);border-color:var(--t)}
+.funding-flow .tile:has(:checked):after{content:'✓';position:absolute;right:10px;top:6px}
+.funding-flow .tile:has(:focus-visible){outline:3px solid var(--t);outline-offset:2px}
+#options-panel fieldset{padding:0;border:0;margin:26px 0 0;min-width:0}
+#options-panel legend{font-size:21px;font-weight:540;margin-bottom:14px;padding:0}
+.funding-flow .review{border-top:1px solid var(--rule);padding:14px 0}
+.funding-flow .review h3{color:var(--t)}
+.funding-flow .note{padding:18px 22px;background:#eff6f4;margin:24px 0}
+.funding-flow .panel .hint{margin:15px 0}
+.funding-flow .sub{color:var(--t);text-decoration:underline;text-underline-offset:4px}
+.funding-flow .panel .cta{min-width:185px}
+
+.funding-flow .panel[hidden]{display:none}
+.funding-flow #main:focus{outline:none}
+.funding-flow .panel{font-size:1.0625rem;line-height:1.55}
+.funding-flow .panel button{font-weight:560}
+.funding-flow .panel h1{font-size:clamp(2.2rem,3.4vw,3.25rem)}
+.funding-flow .panel fieldset{padding:0}
+.funding-flow .amount input{padding:0;line-height:1.35;width:90%}
+.funding-flow .panel input[type=range]{padding:0}
+.funding-flow .tile input{inset:0}
+.funding-flow .between button{text-decoration:underline;text-underline-offset:4px}
+.funding-flow .panel .form-row-2{margin-bottom:0}
+.funding-flow .panel legend{line-height:1.3}
+.funding-flow .panel h3{font-size:1.35rem}
+.funding-flow .review p{margin-bottom:0}
+.funding-flow .recap{font-size:1rem}
+@media(max-width:760px){
+ .funding-flow .tiles{gap:9px;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .funding-flow .tile{padding:14px 4px;font-size:1rem}
+ .funding-flow .panel{width:89%;margin:28px auto 45px}
+ .funding-flow .panel h1{font-size:2rem}
+ .funding-flow .row{flex-wrap:wrap;justify-content:center;gap:16px}
+ .funding-flow .panel .cta{width:100%}
+ .funding-flow .between{font-size:.875rem;gap:10px}
+ .funding-flow .progress{margin-bottom:22px}
+ .funding-flow .panel .form-row-2{gap:0}
+}
+
+.funding-flow label.field{display:block;margin:22px 0;font-weight:520}
+.funding-flow label.field select{display:block;margin-top:6px;font-weight:400}
+.funding-flow #options-panel .amount input{height:auto}
+.funding-flow .panel h1:focus{outline:none}
+.funding-flow .panel .form-row-2{row-gap:0}
+.funding-flow .panel [type=checkbox]{width:18px}
+.funding-flow .panel .review h3{margin-bottom:.3rem}
